@@ -152,6 +152,31 @@
           "correct": 0
         }
       ]
+    },
+    "antibiotikum": {
+      "qrText": "antibiotikum",
+      "name": "Antibiotikum – die klassische Waffe gegen Bakterien",
+      "model": "antibiotikum.glb",
+      "text": "antibiotikum.txt",
+      "images": [],
+      "source": "Quellen: CDC – Antibiotic Use; CDC – Antimicrobial Resistance; WHO – Antimicrobial Resistance.",
+      "quiz": [
+        {
+          "question": "Gegen was wirken Antibiotika?",
+          "options": ["Gegen bakterielle Infektionen", "Gegen alle Viren", "Gegen jede Krankheit", "Gegen Pilze und Viren gleichermaßen"],
+          "correct": 0
+        },
+        {
+          "question": "Warum helfen Antibiotika nicht gegen Grippe?",
+          "options": ["Grippe wird durch Viren verursacht", "Sie wirken nur nachts", "Viren sind zu groß", "Grippe ist ein Bakterium"],
+          "correct": 0
+        },
+        {
+          "question": "Was kann unnötiger Antibiotikaeinsatz fördern?",
+          "options": ["Antibiotikaresistenzen", "Neue Viren", "Schnellere Wundheilung", "Mehr rote Blutkörperchen"],
+          "correct": 0
+        }
+      ]
     }
   }
 }
