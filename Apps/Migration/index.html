@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migration 1945–heute: Deutschland und Kreis Reutlingen</title>
+<meta name="claude:search" content="Projektseite zur Migration nach Deutschland und in den Landkreis Reutlingen seit 1945, mit drei Reitern: einer interaktiven Weltkarte mit Zeitleiste und Geschichten, einer Zeitleiste der Ereignisse und zwölf weiteren Diagrammen mit amtlichen Zahlen. Umschaltbar zwischen dunklem, hellem und Kultur-machen-Farbschema.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--ink:#fff;--mute:#a9c3dc;--acc:#8fd3ff;--line:rgba(143,211,255,.18);--ff:"Hanken Grotesk",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light;--bg:#f7f4ee;--ink:#1d2b3a;--mute:#566676;--acc:#1f6fb8;--line:rgba(29,43,58,.14)}
+:root[data-theme=kultur]{color-scheme:light;--bg:#00863c;--ink:#fff;--mute:#e6f2ea;--acc:#fff028;--line:rgba(255,255,255,.3);--ff:Lato,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.3 var(--ff);display:grid;grid-template-rows:auto minmax(0,1fr);height:100dvh;overflow:hidden}
+.bar{display:flex;align-items:stretch;gap:4px 18px;flex-wrap:wrap;padding:0 max(1.5vw,14px);border-bottom:1px solid var(--line)}
+.bar b{align-self:center;font-weight:700;padding:8px 0;white-space:nowrap}
+[data-theme=kultur] .bar b{text-transform:uppercase;font-weight:900}
+[role=tablist]{display:flex;gap:2px;overflow-x:auto}
+[role=tab]{flex:none;font:inherit;background:transparent;color:var(--mute);border:0;border-bottom:3px solid transparent;padding:0 14px;min-height:44px;cursor:pointer}
+[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc);font-weight:700}
+[role=tab]:hover{color:var(--ink)}
+[role=tab]:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.frames{position:relative}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+iframe[hidden]{display:block;visibility:hidden;pointer-events:none}
+</style>
+<script>try{const t=localStorage.getItem('mig-theme');document.documentElement.dataset.theme=['dark','light','kultur'].includes(t)?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+</head>
+<body>
+<header class="bar">
+  <b>Migration 1945–heute</b>
+  <div role="tablist" aria-label="Seiten des Projekts">
+    <button role="tab" id="t-karte" data-p="karte" aria-controls="f-karte">Weltkarte</button>
+    <button role="tab" id="t-zeitleiste" data-p="zeitleiste" aria-controls="f-zeitleiste">Zeitleiste</button>
+    <button role="tab" id="t-ansichten" data-p="ansichten" aria-controls="f-ansichten">Zwölf Ansichten</button>
+  </div>
+</header>
+<main class="frames" id="frames"></main>
+<script>
+{
+const P={karte:'Weltkarte',zeitleiste:'Zeitleiste',ansichten:'Zwölf Ansichten'};
+const tabs=[...document.querySelectorAll('[role=tab]')],box=document.getElementById('frames');
+function show(p){
+  if(!P[p])p='karte';
+  let f=document.getElementById('f-'+p);
+  if(!f){f=document.createElement('iframe');f.id='f-'+p;f.src=p+'.html';f.title=P[p];f.setAttribute('role','tabpanel');f.setAttribute('aria-labelledby','t-'+p);box.appendChild(f)}
+  box.querySelectorAll('iframe').forEach(x=>x.hidden=x!==f);
+  tabs.forEach(t=>{const on=t.dataset.p===p;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
+  if(location.hash!=='#'+p)history.replaceState(null,'','#'+p);
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>show(t.dataset.p));
+  t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();show(n.dataset.p)});
+});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+addEventListener('message',e=>{if(e.source&&[...box.querySelectorAll('iframe')].some(f=>f.contentWindow===e.source)&&e.data&&P[e.data.go])show(e.data.go)});
+addEventListener('storage',e=>{if(e.key==='mig-theme'&&e.newValue)document.documentElement.dataset.theme=e.newValue});
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
