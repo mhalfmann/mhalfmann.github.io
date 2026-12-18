@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeitleiste Migration 1945–heute</title>
+<meta name="claude:search" content="Zeitleiste der Migration nach Deutschland von 1945 bis heute. Ein Diagramm zeigt die ausländische Bevölkerung 1951 bis 2025 nach amtlicher Statistik mit farbigen Phasen; darunter eine chronologische Liste von Ereignissen, Gesetzen und regionalen Wegmarken, filterbar nach Deutschland, Baden-Württemberg und Kreis Reutlingen sowie weltweiten Ursachen. Dunkelblaues Atlas-Design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0f2f52;--ink:#fff;--mute:#a9c3dc;--sky:#8fd3ff;--pink:#ff5c8a;--line:rgba(143,211,255,.18);--sel:rgba(143,211,255,.12);--wdot:#f4f4f4}
+:root[data-theme=light]{color-scheme:light;--bg:#f7f4ee;--bg2:#fff;--ink:#1d2b3a;--mute:#566676;--sky:#1f6fb8;--pink:#d63c72;--line:rgba(29,43,58,.14);--sel:rgba(31,111,184,.1);--wdot:#7a8794}
+:root[data-theme=kultur]{color-scheme:light;--bg:#fff;--bg2:#f0f0f0;--ink:#34393f;--mute:#5f6270;--sky:#00863c;--pink:#1a1a1a;--line:rgba(0,0,0,.13);--sel:#fff028;--wdot:#999}
+[data-theme=kultur] body,[data-theme=kultur] svg text{font-family:Lato,Arial,sans-serif}
+[data-theme=kultur] h1{font-weight:900;text-transform:uppercase;letter-spacing:.01em}
+[data-theme=kultur] h2{font-weight:900}
+[data-theme=kultur] .bar button,[data-theme=kultur] #thm{border-radius:0}
+[data-theme=kultur] .bar button[aria-pressed=true]{color:#000;border-color:#000}
+[data-theme=kultur] .t-rt{background:#fff028;box-shadow:0 0 0 1px #34393f}
+.sites{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;line-height:1.3}
+.sites a{color:inherit;opacity:.8;text-underline-offset:3px}
+.sites a:hover,.sites a:focus-visible{opacity:1}
+.sites [aria-current]{font-weight:700;border-bottom:2px solid currentColor}
+.sites{margin-bottom:14px}
+#thm{float:right;margin:0 0 8px 12px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:44px;font:inherit;font-size:15px}
+#thm:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-weight:300;font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 4px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{color:var(--mute);font-size:17px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:22px 0 6px}
+.figs b{display:block;font-size:clamp(28px,3.6vw,40px);font-weight:300;line-height:1}
+.figs b.hot{color:var(--pink)}
+.figs span{color:var(--mute);font-size:14px}
+#chart{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+svg{display:block;width:100%;height:clamp(300px,46vh,460px)}
+svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
+.cap{color:var(--mute);font-size:13px;margin-top:8px;max-width:none}.cap a{color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
+.bar button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px;font:inherit;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.bar button[aria-pressed=true]{border-color:var(--sky);background:var(--sel)}
+.bar button:focus-visible,.ph:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.t-de{background:var(--sky)}.t-rt{background:var(--pink)}.t-w{background:var(--wdot)}
+#nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+#nav a{flex:none;color:var(--ink);text-decoration:none;border-left:4px solid;padding:4px 10px;font-size:14px;line-height:1.2}
+#nav a small{display:block;color:var(--mute)}
+section.ph{padding:18px 0 8px;border-top:1px solid var(--line)}
+section.ph header{display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:10px}
+.yr{font-weight:700;font-size:15px}
+ol{list-style:none;margin:0;padding:0}
+ol li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+ol li[hidden]{display:none}
+ol time{font-size:22px;font-weight:300;line-height:1.1;font-variant-numeric:tabular-nums}
+ol h3{font-size:17px;font-weight:600;margin:0 0 2px;display:flex;gap:8px;align-items:baseline}
+ol h3 .dot{transform:translateY(-1px)}
+ol p{margin:0;color:var(--mute);font-size:15px}
+.tag{font-size:13px;color:var(--mute);font-weight:400}
+footer p,footer li{font-size:14px;color:var(--mute)}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+footer h3{font-size:16px;color:var(--sky);margin:0 0 6px}
+footer ul{padding-left:18px;margin:0}
+@media(max-width:560px){ol li{grid-template-columns:3.6em minmax(0,1fr);gap:10px}ol time{font-size:18px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<style>.framed .sites{display:none}</style><script>if(self!==top)document.documentElement.classList.add("framed")</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <select id="thm" aria-label="Farbschema"><option value="dark">Farben: Dunkel</option><option value="light">Farben: Hell</option><option value="kultur">Farben: Kultur machen</option></select>
+  <div class="sites" role="navigation" aria-label="Seiten des Projekts"><a href="index.html#karte" data-go="karte">Weltkarte</a><span aria-current="page">Zeitleiste</span><a href="index.html#ansichten" data-go="ansichten">Zwölf Ansichten</a></div>
+  <h1>Von 0,5 auf über 14 Millionen: 80 Jahre Einwanderung nach Deutschland</h1>
+  <p class="lead">Die Zahl der Menschen ohne deutschen Pass ist seit 1951 stark gewachsen – nicht gleichmäßig, sondern in Schüben, die Kriege, Abkommen und Gesetze ausgelöst haben. Dazu kommen Millionen Zugewanderte mit deutscher Staatsangehörigkeit: Vertriebene, Aussiedler, Eingebürgerte.</p>
+  <div class="figs">
+    <div><b>12,0 Mio.</b><span>Vertriebene im September 1950 (Statistisches Bundesamt)</span></div>
+    <div><b>ca. 14 Mio.</b><span>Arbeitsmigranten 1955–1973, ca. 11 Mio. kehrten zurück (bpb)</span></div>
+    <div><b>3,03 Mio.</b><span>(Spät-)Aussiedler 1988–2004 (Bundesverwaltungsamt)</span></div>
+    <div><b class="hot">14,07 Mio.</b><span>Ausländerinnen und Ausländer Ende 2025 (Ausländerzentralregister)</span></div>
+  </div>
+</div></header>
+
+<div id="chart" class="band"><div class="wrap">
+  <h2>Ausländische Bevölkerung in Deutschland</h2>
+  <svg id="svg" role="img" aria-label="Liniendiagramm der ausländischen Bevölkerung 1951 bis 2025, mit farbigen Phasen"></svg>
+  <p class="cap">Mio. Menschen ohne deutsche Staatsangehörigkeit. 1951: Zählung zum 1.10. (ohne Baden und West-Berlin); 1961: Volkszählung; 1967–1973: Ausländerbehörden zum 30.9.; ab 1975: Ausländerzentralregister zum 31.12. Bis 1989 nur Bundesrepublik (West). 2004 sinkt die Zahl durch eine Bereinigung des Registers, nicht durch Abwanderung. Vertriebene, Aussiedler und Eingebürgerte zählen nicht als Ausländer und fehlen deshalb in der Kurve. Quellen: <a href="https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Migration-Integration/Publikationen/Downloads-Migration/statistischer-bericht-auslaend-bevoelkerung-2010200257005.xlsx?__blob=publicationFile&amp;v=2">Destatis, Tab. 12521-01</a>, <a href="https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEHeft_derivate_00038194/FS-A-1-Sonderbeitr.-Strukturdaten-Ausl%C3%A4nder-1973.pdf">Strukturdaten Ausländer 1973</a>, <a href="https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402342_1952/pdf/514402342_0062.pdf">Statistisches Jahrbuch 1952</a>.</p>
+</div></div>
+
+<main class="band"><div class="wrap">
+  <div class="bar" role="group" aria-label="Ebenen filtern">
+    <button type="button" id="f-de" data-t="de" aria-pressed="true"><span class="dot t-de"></span>Deutschland</button>
+    <button type="button" id="f-rt" data-t="rt" aria-pressed="true"><span class="dot t-rt"></span>Baden-Württemberg und Kreis Reutlingen</button>
+    <button type="button" id="f-w" data-t="w" aria-pressed="true"><span class="dot t-w"></span>Ursachen weltweit</button>
+  </div>
+  <nav id="nav" aria-label="Phasen"></nav>
+  <div id="list"></div>
+</div></main>
+
+<footer class="band"><div class="wrap cols">
+  <div><h3>Zu den Angaben</h3><p>Die Zahlen stammen aus amtlichen Statistiken (Destatis, BAMF, Bundesverwaltungsamt). Ausnahmen: Anwerbung 1955–1973 (bpb, Größenordnung) und Bosnien (bpb nach BMI-Daten).</p></div>
+  <div><h3>Quellen</h3><ul><li>Destatis, Ausländerzentralregister und Wanderungsstatistik</li><li>BAMF, Das Bundesamt in Zahlen, Aktuelle Zahlen</li><li>Bundesverwaltungsamt, Spätaussiedlerstatistik</li><li>bpb, Dossier Migration</li><li>DOMiD, Köln</li><li>Landeszentrale für politische Bildung BW</li></ul></div>
+  <div><h3>Für den Kreis Reutlingen ergänzen</h3><p>Die regionale Spur (rosa) ist bewusst knapp. Lokale Daten aus Kreisarchiv, Stadtarchiv und Statistischem Landesamt lassen sich hier als weitere Einträge einfügen.</p></div>
+</div></footer>
+
+<script>
+{
+const ZT={
+ dark:{grid:'rgba(143,211,255,.15)',mute:'#a9c3dc',area:'#8fd3ff',line:'#ffffff',note:'#ff5c8a',txt:'#ffffff',halo:'#0f2f52',PC:["#8fd3ff","#ffb38a","#c6a8ff","#7fe0c3","#ffe08a","#ff5c8a","#9ec9ff"]},
+ light:{grid:'rgba(29,43,58,.1)',mute:'#566676',area:'#1f6fb8',line:'#1d2b3a',note:'#d63c72',txt:'#1d2b3a',halo:'#ffffff',PC:["#2f86d6","#d9772f","#7b52c7","#1f9a76","#b8901a","#d63c72","#3a7fd0"]},
+ kultur:{grid:'rgba(0,0,0,.08)',mute:'#5f6270',area:'#00863c',line:'#1a1a1a',note:'#00863c',txt:'#34393f',halo:'#f0f0f0',PC:["#00863c","#7d9c12","#9a8a00","#34393f","#00863c","#7d9c12","#5f6270"]}};
+let Z=ZT.dark;
+const PH=[
+ {id:"vertreibung",a:1945,b:1955,c:"#8fd3ff",t:"Flucht und Vertreibung"},
+ {id:"gastarbeit",a:1955,b:1973,c:"#ffb38a",t:"Anwerbung"},
+ {id:"nachzug",a:1973,b:1988,c:"#c6a8ff",t:"Familiennachzug und Asyl"},
+ {id:"aussiedler",a:1988,b:2004,c:"#7fe0c3",t:"Aussiedler und Balkankriege"},
+ {id:"eu",a:2004,b:2015,c:"#ffe08a",t:"EU-Freizügigkeit"},
+ {id:"flucht",a:2015,b:2022,c:"#ff5c8a",t:"Flucht und Asyl"},
+ {id:"ukraine",a:2022,b:2026,c:"#9ec9ff",t:"Ukraine und Fachkräfte"}
+];
+const S=[[1951,.486],[1961,.686],[1967,1.807],[1970,2.977],[1973,3.966],[1975,4.090],[1980,4.453],[1985,4.379],[1989,4.846],[1990,5.342],[1995,7.174],[2000,7.297],[2003,7.335],[2004,6.717],[2005,6.756],[2010,6.754],[2014,8.153],[2015,9.108],[2016,10.039],[2018,10.915],[2020,11.432],[2022,13.384],[2023,13.896],[2024,14.062],[2025,14.070]];
+const NOTE=[[1961,"Abkommen Türkei"],[1973,"Anwerbestopp"],[1992,"Asylrekord"],[2015,"Flucht 2015"],[2022,"Ukraine"]];
+const E=[
+ [1945,"w","Kriegsende und Potsdamer Abkommen","Die Siegermächte beschließen die „Überführung“ der Deutschen aus Polen, der Tschechoslowakei und Ungarn."],
+ [1945,"de","Flucht und Vertreibung","Im September 1950 werden 12,0 Mio. Vertriebene gezählt, davon rund 7,9 Mio. in der Bundesrepublik."],
+ [1947,"rt","Land Württemberg-Hohenzollern","Der Kreis Reutlingen gehört zur französischen Zone; Hauptstadt des neuen Landes ist Tübingen."],
+ [1949,"de","Grundgesetz: Asylrecht","Artikel 16: „Politisch Verfolgte genießen Asylrecht.“"],
+ [1949,"rt","Französische Zone nimmt Vertriebene auf","Nach anfänglicher Weigerung beginnen Umsiedlungen aus den überfüllten Ländern Bayern, Niedersachsen und Schleswig-Holstein."],
+ [1952,"rt","Baden-Württemberg entsteht","Württemberg-Hohenzollern, Württemberg-Baden und Baden schließen sich zusammen."],
+ [1952,"de","Lastenausgleichsgesetz","Entschädigung für Vertriebene und Kriegsgeschädigte; 1953 folgt das Bundesvertriebenengesetz."],
+ [1955,"de","Anwerbeabkommen mit Italien","Erster Vertrag zur Anwerbung von Arbeitskräften, unterzeichnet am 20. Dezember."],
+ [1960,"de","Abkommen mit Spanien und Griechenland","Die Wirtschaft wächst, Arbeitskräfte fehlen."],
+ [1961,"w","Mauerbau","Der Zustrom aus der DDR (2,74 Mio. von 1949 bis 1961) bricht ab – der Arbeitskräftebedarf steigt weiter."],
+ [1961,"de","Abkommen mit der Türkei","Unterzeichnet am 30. Oktober; es folgen Marokko (1963), Portugal (1964), Tunesien (1965) und Jugoslawien (1968)."],
+ [1964,"de","Der „Millionste Gastarbeiter“","Armando Rodrigues de Sá aus Portugal wird in Köln-Deutz mit einem Moped begrüßt."],
+ [1965,"de","Ausländergesetz","Regelt Aufenthalt und Arbeit; Daueraufenthalt ist nicht vorgesehen."],
+ [1973,"w","Ölkrise und Putsch in Chile","Wirtschaftskrise in Europa; Geflüchtete aus Chile finden Exil in West und Ost."],
+ [1973,"de","Anwerbestopp","Am 23. November endet die Anwerbung. Viele bleiben und holen ihre Familien nach."],
+ [1973,"rt","Kreisreform","Der Landkreis Reutlingen erhält am 1. Januar weitgehend seine heutige Gestalt, u. a. mit Teilen des aufgelösten Kreises Münsingen."],
+ [1978,"de","Erster Ausländerbeauftragter","Heinz Kühn; sein Memorandum 1979 fordert, Deutschland als Einwanderungsland anzuerkennen."],
+ [1979,"w","Vietnamesische Boatpeople","Die „Cap Anamur“ rettet Geflüchtete im Südchinesischen Meer; Westdeutschland nimmt Kontingente auf."],
+ [1980,"de","DDR: Vertragsarbeit aus Vietnam","Abkommen 1980; zuvor schon mit Mosambik (1979) und Kuba (1978)."],
+ [1983,"de","Rückkehrhilfegesetz","Prämien für die Rückkehr in die Herkunftsländer."],
+ [1989,"w","Fall der Mauer und des Eisernen Vorhangs","Ausreise aus Osteuropa wird möglich."],
+ [1990,"de","Höhepunkt der Aussiedlerzuwanderung","397.073 Aussiedler in einem Jahr: 147.950 aus der Sowjetunion, 133.872 aus Polen, 111.150 aus Rumänien."],
+ [1991,"w","Kriege im ehemaligen Jugoslawien","Ende 1996 leben rund 345.000 Bürgerkriegsflüchtlinge aus Bosnien-Herzegowina in Deutschland."],
+ [1992,"de","Rekord bei Asylanträgen und rassistische Gewalt","438.191 Asylanträge; Anschläge in Rostock-Lichtenhagen und Mölln, 1993 in Solingen."],
+ [1993,"de","Asylkompromiss","Artikel 16a schränkt das Asylrecht ein (sichere Drittstaaten und Herkunftsländer)."],
+ [2000,"de","Neues Staatsangehörigkeitsrecht","In Deutschland geborene Kinder ausländischer Eltern können Deutsche werden. Im selben Jahr startet die „Green Card“ für IT-Fachkräfte."],
+ [2004,"w","EU-Osterweiterung","Zehn neue Mitglieder, 2007 folgen Rumänien und Bulgarien."],
+ [2005,"de","Zuwanderungsgesetz","Integrationskurse werden eingeführt; der Mikrozensus erfasst erstmals den „Migrationshintergrund“."],
+ [2011,"de","Volle Freizügigkeit für Mittel- und Osteuropa","Für Rumänien und Bulgarien ab 2014. Im November 2011 wird der rechtsterroristische NSU enttarnt."],
+ [2012,"de","Blaue Karte EU","Erleichterte Zuwanderung für Hochqualifizierte."],
+ [2011,"w","Krieg in Syrien","Beginn des Bürgerkriegs; Millionen fliehen in Nachbarländer und nach Europa."],
+ [2015,"de","„Wir schaffen das“","Im September lässt Deutschland Geflüchtete aus Ungarn einreisen; 2015/16 werden 1,16 Mio. Asylerstanträge gestellt."],
+ [2015,"rt","Unterbringung durch den Landkreis","In Baden-Württemberg ist der Landkreis für die vorläufige Unterbringung zuständig, danach die Gemeinden."],
+ [2016,"de","EU-Türkei-Abkommen und Integrationsgesetz","Die Zahl der Ankünfte sinkt deutlich."],
+ [2020,"de","Fachkräfteeinwanderungsgesetz","Öffnet den Arbeitsmarkt für beruflich Qualifizierte aus Nicht-EU-Staaten. Im Februar Anschlag in Hanau."],
+ [2022,"w","Russischer Angriff auf die Ukraine","Am 24. Februar beginnt der Krieg; Millionen fliehen."],
+ [2022,"de","Schutz ohne Asylverfahren","Ende 2025 leben 1,16 Mio. Schutzsuchende aus der Ukraine in Deutschland."],
+ [2024,"de","Reform der Staatsbürgerschaft","Seit Juni ist die doppelte Staatsangehörigkeit generell möglich, Einbürgerung nach fünf Jahren."],
+ [2025,"de","Verschärfungen in der Asylpolitik","Ausgeweitete Grenzkontrollen; der Familiennachzug zu subsidiär Schutzberechtigten wird für zwei Jahre ausgesetzt."]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TAG={de:"Deutschland",rt:"Region",w:"weltweit"};
+const nav=document.getElementById('nav'),list=document.getElementById('list');
+const on={de:1,rt:1,w:1};
+function build(){PH.forEach((p,k)=>p.c=Z.PC[k]);
+nav.innerHTML=PH.map(p=>`<a href="#${p.id}" style="border-color:${p.c}">${p.t}<small>${p.a}–${p.b>2025?'heute':p.b}</small></a>`).join('');
+list.innerHTML=PH.map(p=>`<section class="ph" id="${p.id}"><header><span class="yr" style="color:${p.c}">${p.a}–${p.b>2025?'heute':p.b}</span><h2>${p.t}</h2></header><ol>${
+  E.filter(e=>e[0]>=p.a&&e[0]<p.b).sort((x,y)=>x[0]-y[0]).map(e=>`<li data-t="${e[1]}"><time>${e[0]}</time><div><h3><span class="dot t-${e[1]}"></span>${esc(e[2])} <span class="tag">${TAG[e[1]]}</span></h3><p>${esc(e[3])}</p></div></li>`).join('')
+}</ol></section>`).join('');
+list.querySelectorAll('li').forEach(li=>li.hidden=!on[li.dataset.t]);}
+
+document.querySelector('.bar').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const t=b.dataset.t;on[t]=!on[t];b.setAttribute('aria-pressed',!!on[t]);list.querySelectorAll('li').forEach(li=>li.hidden=!on[li.dataset.t])});
+
+const svg=document.getElementById('svg');
+function draw(){
+  const W=svg.clientWidth,H=svg.clientHeight,m={l:34,r:12,t:28,b:28};
+  const x=y=>m.l+(y-1945)/(2026-1945)*(W-m.l-m.r), yv=v=>H-m.b-v/17*(H-m.t-m.b);
+  const narrow=W<560;
+  let o='';
+  PH.forEach(p=>{o+=`<a href="#${p.id}"><rect x="${x(p.a)}" y="${m.t-18}" width="${x(p.b)-x(p.a)}" height="${H-m.b-m.t+18}" fill="${p.c}" opacity=".09"/><rect x="${x(p.a)}" y="${m.t-18}" width="${x(p.b)-x(p.a)}" height="4" fill="${p.c}"/></a>`});
+  [0,5,10,15].forEach(v=>{o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${yv(v)}" y2="${yv(v)}" stroke="${Z.grid}"/><text x="${m.l-6}" y="${yv(v)+4}" text-anchor="end" fill="${Z.mute}" font-size="12">${v}</text>`});
+  (narrow?[1950,1970,1990,2010]:[1950,1960,1970,1980,1990,2000,2010,2020]).forEach(y=>{o+=`<text x="${x(y)}" y="${H-8}" text-anchor="middle" fill="${Z.mute}" font-size="12">${y}</text>`});
+  const pts=S.map(([y,v])=>`${x(y)},${yv(v)}`).join(' ');
+  o+=`<polygon points="${x(1951)},${yv(0)} ${pts} ${x(2025)},${yv(0)}" fill="${Z.area}" opacity=".18"/>`;
+  o+=`<line x1="${x(1990)}" x2="${x(1990)}" y1="${m.t}" y2="${yv(0)}" stroke="${Z.line}" stroke-dasharray="3 3" opacity=".4"/><text x="${x(1990)+4}" y="${yv(16.2)}" fill="${Z.mute}" font-size="12">${narrow?'1990':'Einheit 1990'}</text>`;
+  o+=`<polyline points="${pts}" fill="none" stroke="${Z.line}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const vat=y=>{for(let i=1;i<S.length;i++)if(S[i][0]>=y){const[a,va]=S[i-1],[b,vb]=S[i];return va+(vb-va)*(y-a)/(b-a)}return S[S.length-1][1]};
+  NOTE.forEach(([y,t],i)=>{if(narrow&&i%2)return;const v=vat(y),px=x(y),py=yv(v);const up=py-26;o+=`<line x1="${px}" x2="${px}" y1="${py}" y2="${up+4}" stroke="${Z.note}"/><circle cx="${px}" cy="${py}" r="4" fill="${Z.note}"/><text x="${px}" y="${up}" text-anchor="${y>2010?'end':'middle'}" fill="${Z.txt}" font-size="13" font-weight="600" paint-order="stroke" stroke="${Z.halo}" stroke-width="4">${t}</text>`});
+  const last=S[S.length-1];o+=`<text x="${x(last[0])-6}" y="${yv(last[1])-34}" text-anchor="end" fill="${Z.note}" font-size="15" font-weight="700" paint-order="stroke" stroke="${Z.halo}" stroke-width="4">${narrow?'':'14,07 Mio.'}</text>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o;
+}
+const thm=document.getElementById('thm');
+addEventListener('storage',e=>{if(e.key==='mig-theme'&&e.newValue)setTheme(e.newValue)});
+function setTheme(t){Z=ZT[t]||ZT.dark;t=ZT[t]?t:'dark';document.documentElement.dataset.theme=t;thm.value=t;try{localStorage.setItem('mig-theme',t)}catch(e){}build();draw()}
+thm.addEventListener('change',()=>setTheme(thm.value));
+let t0='dark';try{t0=localStorage.getItem('mig-theme')||'dark'}catch(e){}
+setTheme(t0);
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+</script>
+<script>{document.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(!a)return;e.preventDefault();if(self!==top)parent.postMessage({go:a.dataset.go},'*');else location.href='index.html#'+a.dataset.go});}</script>
+</body>
+</html>
