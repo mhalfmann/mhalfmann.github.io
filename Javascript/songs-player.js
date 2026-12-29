@@ -9,6 +9,7 @@
   var player = document.getElementById("player");
   var audio = document.getElementById("playerAudio");
   var titleEl = document.getElementById("playerTitle");
+  var coverEl = document.getElementById("playerCover");
   var categoryEl = document.getElementById("playerCategory");
 
   if (!listEl) return;
@@ -58,20 +59,57 @@
     });
   }
 
+  // Credits that all songs of an album have in common, shown once instead of on every row
+  function creditsOfAlbum(category, album) {
+    if (!album) return "";
+    var songs = category.songs.filter(function (s) {
+      return s.album === album;
+    });
+    var same = songs.every(function (s) {
+      return s.credits === songs[0].credits;
+    });
+    return same ? songs[0].credits : "";
+  }
+
+  function albumHeader(song, credits) {
+    var header = el("div", "song-album");
+    if (song.cover) {
+      var img = el("img", "song-album__cover");
+      img.src = song.cover;
+      img.alt = "Cover " + song.album;
+      header.appendChild(img);
+    }
+    var text = el("div", "song-album__text");
+    text.appendChild(el("h3", "", song.album));
+    if (credits) text.appendChild(el("p", "song-album__credits", credits));
+    header.appendChild(text);
+    return header;
+  }
+
   function renderList() {
     listEl.innerHTML = "";
     visibleCategories().forEach(function (c) {
       var section = el("section", "song-category");
       section.appendChild(el("h2", "", c.title));
-      var rows = el("div", "song-rows");
+      var rows = null;
+      var album = null;
+      var sharedCredits = "";
       c.songs.forEach(function (song) {
-        song.category = c.title;
+        song.category = c.title + (song.album ? " · " + song.album : "");
+        // Songs are sorted by album; every album gets its own block
+        if (!rows || song.album !== album) {
+          album = song.album;
+          sharedCredits = creditsOfAlbum(c, album);
+          if (album) section.appendChild(albumHeader(song, sharedCredits));
+          rows = el("div", "song-rows");
+          section.appendChild(rows);
+        }
         var row = el("button", "song-row");
         row.type = "button";
         row.appendChild(el("span", "song-row__icon"));
         var text = el("span", "song-row__text");
         text.appendChild(el("span", "song-row__title", song.title));
-        if (song.credits) text.appendChild(el("span", "song-row__credits", song.credits));
+        if (song.credits && !sharedCredits) text.appendChild(el("span", "song-row__credits", song.credits));
         row.appendChild(text);
         row.addEventListener("click", function () {
           if (song === current && !audio.error) {
@@ -85,7 +123,6 @@
         song.row = row;
         rows.appendChild(row);
       });
-      section.appendChild(rows);
       listEl.appendChild(section);
     });
     markCurrent();
@@ -118,13 +155,16 @@
     document.body.classList.add("has-player");
     titleEl.textContent = song.title;
     categoryEl.textContent = song.category;
+    coverEl.hidden = !song.cover;
+    if (song.cover) coverEl.src = song.cover;
     audio.src = song.src;
     start();
     markCurrent();
     if ("mediaSession" in navigator && window.MediaMetadata) {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: song.title,
-        album: song.category
+        album: song.category,
+        artwork: song.cover ? [{ src: new URL(song.cover, location.href).href }] : []
       });
     }
   }
