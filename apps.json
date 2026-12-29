@@ -1,5 +1,5 @@
 {
-    "generated":  "2026-09-18T09:18:46.5696450+02:00",
+    "generated":  "2026-12-29T20:38:07.2868564+01:00",
     "apps":  [
                  {
                      "id":  "Bakterien",
@@ -20,29 +20,10 @@
                      "image":  "./Assets/Images/info.png"
                  },
                  {
-                     "id":  "Insel",
-                     "title":  "Insel",
-                     "href":  "./Apps/Insel/index.html?Test#",
-                     "image":  "./Assets/Images/insel.jpg",
-                     "modes":  2
-                 },
-                 {
-                     "id":  "Museum",
-                     "title":  "Museum",
-                     "href":  "./Apps/Museum/index.html",
-                     "image":  "./Assets/Images/MuesumHall.png"
-                 },
-                 {
-                     "id":  "MuseumBuilder",
-                     "title":  "Museum Builder",
-                     "href":  "./Apps/MuseumBuilder/index.html",
-                     "image":  "./Assets/Images/museum.png"
-                 },
-                 {
-                     "id":  "MuseumTwoRooms",
-                     "title":  "Museum 2 Rooms",
-                     "href":  "./Apps/MuseumTwoRooms/index.html",
-                     "image":  "./Assets/Images/Museum2.png"
+                     "id":  "Migration",
+                     "title":  "Migration",
+                     "href":  "./Apps/Migration/index.html",
+                     "image":  "./Assets/Images/Migration.png"
                  },
                  {
                      "id":  "TestMolekuele",
@@ -56,13 +37,6 @@
                                         "href":  "./Apps/TestMolekuele/assets/marker/Marker.pdf"
                                     }
                                 ]
-                 },
-                 {
-                     "id":  "Unwetter",
-                     "title":  "Unwetter",
-                     "href":  "./Apps/Unwetter/index.html?Test#",
-                     "image":  "./Assets/Images/blitz.jpg",
-                     "modes":  5
                  }
              ]
 }
