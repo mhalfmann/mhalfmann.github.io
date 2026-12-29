@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Musik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/ui.css">
+  <link rel="stylesheet" href="./css/gallery.css">
+  <link rel="stylesheet" href="./css/songs.css">
+</head>
+<body class="site-body">
+  <header class="site-header">
+    <div id="listButton" class="uiIcon" aria-label="Menü">
+      <img id="listIcon" src="./Assets/Icons/menu.png" alt="">
+    </div>
+    <div class="site-header__title">Musik</div>
+    <div id="list">
+      <div class="uiListItem" href="./indexApps.html" onclick="gotoPage(this)">Applikationen</div>
+      <div class="uiListItem" href="./indexScreenshots.html" onclick="gotoPage(this)">Bildergalerie</div>
+      <div class="uiListItem" href="./indexSongs.html" onclick="gotoPage(this)">Musik</div>
+      <div class="uiListItem" href="./indexMockup.html" onclick="gotoPage(this)">Mockups</div>
+    </div>
+    <a class="home-link" href="./index.html" aria-label="Home">
+      <div class="uiIcon">
+        <img src="./Assets/Icons/home.png" alt="">
+      </div>
+    </a>
+  </header>
+
+  <main class="site-main">
+    <div class="shot-toolbar">
+      <h1>Musik</h1>
+      <div id="songStatus" class="shot-status"></div>
+    </div>
+    <div id="songFilters" class="shot-filters" aria-label="Kategorien"></div>
+    <div id="songList" class="song-list"></div>
+  </main>
+
+  <div id="player" class="player" role="region" aria-label="Player" hidden>
+    <div class="player__info">
+      <div id="playerTitle" class="player__title"></div>
+      <div id="playerCategory" class="player__category"></div>
+    </div>
+    <button type="button" id="playerPrev" class="player__button" aria-label="Vorheriger Song">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <audio id="playerAudio" controls preload="metadata"></audio>
+    <button type="button" id="playerNext" class="player__button" aria-label="Nächster Song">
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+  </div>
+
+  <script src="./Javascript/jquery-3.4.0.min.js"></script>
+  <script src="./Javascript/site-nav.js"></script>
+  <!-- songs-data.js = generate-songs.ps1 -->
+  <script src="./Javascript/songs-data.js"></script>
+  <script src="./Javascript/songs-player.js"></script>
+</body>
+</html>

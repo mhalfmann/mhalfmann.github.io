@@ -1,5 +1,5 @@
 {
-    "generated":  "2026-12-29T20:38:07.2868564+01:00",
+    "generated":  "2026-12-29T20:49:47.7093195+01:00",
     "apps":  [
                  {
                      "id":  "Bakterien",
@@ -12,12 +12,6 @@
                      "title":  "FischInfo",
                      "href":  "./Apps/FischInfo/index.html",
                      "image":  "./Assets/Images/FischInfo.png"
-                 },
-                 {
-                     "id":  "Info04",
-                     "title":  "Info04",
-                     "href":  "./Apps/Info04/index.html",
-                     "image":  "./Assets/Images/info.png"
                  },
                  {
                      "id":  "Migration",
