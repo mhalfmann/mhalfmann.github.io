@@ -67,7 +67,8 @@ function Get-Mp3Comment($frames) {
 }
 
 # Returns the file name of the album cover, "" if there is none.
-# An existing cover.jpg/png/webp wins, otherwise the picture embedded in the mp3s is saved as cover.jpg/png.
+# Your own cover.jpg/png/webp wins. Otherwise the picture embedded in the mp3s is saved as
+# cover-auto.jpg/png, which is rewritten on every run so that it follows changes in the mp3s.
 function Get-AlbumCover($dir) {
   foreach ($name in @("cover.jpg", "cover.jpeg", "cover.png", "cover.webp")) {
     if (Test-Path -LiteralPath (Join-Path $dir $name)) { return $name }
@@ -87,8 +88,8 @@ function Get-AlbumCover($dir) {
         $i += 1
       }
       if ($i + 4 -ge $data.Length) { continue }
-      $name = if ($data[$i] -eq 0xFF -and $data[$i + 1] -eq 0xD8) { "cover.jpg" }
-        elseif ($data[$i] -eq 0x89 -and $data[$i + 1] -eq 0x50) { "cover.png" }
+      $name = if ($data[$i] -eq 0xFF -and $data[$i + 1] -eq 0xD8) { "cover-auto.jpg" }
+        elseif ($data[$i] -eq 0x89 -and $data[$i + 1] -eq 0x50) { "cover-auto.png" }
         else { continue }
       $image = New-Object byte[] ($data.Length - $i)
       [Array]::Copy($data, $i, $image, 0, $image.Length)
